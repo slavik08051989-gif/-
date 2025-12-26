@@ -1,0 +1,128 @@
+HalfInvisibleMod/
+├── .github/
+│   └── workflows/
+│       └── build.yml
+├── gradle/
+│   └── wrapper/
+│       ├── gradle-wrapper.jar
+│       └── gradle-wrapper.properties
+├── src/
+│   └── main/
+│       ├── java/
+│       │   └── net/
+│       │       └── halfinvisible/
+│       │           └── HalfInvisibleMod.java
+│       └── resources/
+│           ├── fabric.mod.json
+│           └── halfinvisible.mixins.json
+├── build.gradle
+├── gradle.properties
+├── gradlew
+├── gradlew.bat
+└── settings.gradle
+
+plugins {
+    id 'fabric-loom' version '1.6-SNAPSHOT'
+    id 'maven-publish'
+}
+
+group = 'net.halfinvisible'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:1.21.4"
+    mappings "net.fabricmc:yarn:1.21.4+build.1:v2"
+    modImplementation "net.fabricmc:fabric-loader:0.15.11"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:0.102.0+1.21.4"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+rootProject.name = "HalfInvisibleMod"
+org.gradle.jvmargs=-Xmx2G
+{
+  "schemaVersion": 1,
+  "id": "halfinvisible",
+  "version": "1.0.0",
+  "name": "Half Invisible Players",
+  "description": "Makes invisible players half-visible",
+  "authors": ["You"],
+  "environment": "*",
+  "entrypoints": {
+    "client": [
+      "net.halfinvisible.HalfInvisibleMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "1.21.4"
+  }
+}
+package net.halfinvisible;
+
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
+import net.minecraft.client.render.entity.PlayerEntityRenderer;
+import net.minecraft.entity.effect.StatusEffects;
+
+public class HalfInvisibleMod implements ClientModInitializer {
+
+    @Override
+    public void onInitializeClient() {
+        LivingEntityFeatureRendererRegistrationCallback.EVENT.register(
+                (entityType, renderer, registrationHelper, context) -> {
+                    if (renderer instanceof PlayerEntityRenderer playerRenderer) {
+                        playerRenderer.getModel().setAlpha(0.5F);
+                    }
+                }
+        );
+    }
+}
+name: Build Mod
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Grant execute permission
+        run: chmod +x gradlew
+
+      - name: Build
+        run: ./gradlew build
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: HalfInvisibleMod
+          path: build/libs/*.jar
+ import java.io.*;
+
+public class DiskTextReader {
+    public static void main(String[] args) {
+        File file = new File("path/to/your/my_text.txt"); // Укажите правильный путь
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                System.out.println(line);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
+
